@@ -13,6 +13,9 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['"Noto Sans"', 'Arial', 'Helvetica', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -56,6 +59,13 @@ export default {
           "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
+        },
+        gov: {
+          blue: "hsl(var(--gov-blue))",
+          "blue-light": "hsl(var(--gov-blue-light))",
+          khaki: "hsl(var(--gov-khaki))",
+          red: "hsl(var(--gov-red))",
+          green: "hsl(var(--gov-green))",
         },
       },
       borderRadius: {
