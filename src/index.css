@@ -2,95 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 220 20% 95%;
+    --foreground: 220 30% 18%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 40 30% 95%;
+    --card-foreground: 220 30% 18%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 220 30% 18%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 222 38% 20%;
+    --primary-foreground: 40 20% 95%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 40 30% 93%;
+    --secondary-foreground: 220 30% 18%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 220 15% 90%;
+    --muted-foreground: 220 10% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 40 25% 90%;
+    --accent-foreground: 220 30% 18%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 220 15% 80%;
+    --input: 220 15% 80%;
+    --ring: 222 38% 20%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* Government portal tokens */
+    --gov-blue: 222 38% 20%;
+    --gov-blue-light: 220 30% 30%;
+    --gov-khaki: 40 30% 93%;
+    --gov-khaki-dark: 40 20% 85%;
+    --gov-red: 0 72% 51%;
+    --gov-green: 142 50% 38%;
+    --gov-header: 222 38% 15%;
+    --gov-sidebar: 222 35% 22%;
+    --gov-sidebar-hover: 222 30% 28%;
+    --gov-table-header: 222 30% 25%;
+    --gov-table-stripe: 40 20% 96%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 222 35% 22%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 40 20% 95%;
+    --sidebar-primary-foreground: 222 38% 20%;
+    --sidebar-accent: 222 30% 28%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 222 30% 30%;
+    --sidebar-ring: 40 20% 95%;
   }
 }
 
@@ -101,5 +67,109 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Noto Sans', Arial, Helvetica, sans-serif;
+  }
+}
+
+/* Government portal utility styles */
+@layer components {
+  .gov-header {
+    background-color: hsl(var(--gov-header));
+    color: hsl(var(--primary-foreground));
+    border-bottom: 3px solid hsl(var(--gov-red));
+  }
+
+  .gov-sidebar {
+    background-color: hsl(var(--gov-sidebar));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .gov-sidebar-item {
+    @apply px-4 py-3 text-sm cursor-pointer border-b border-opacity-20;
+    border-color: hsl(var(--gov-blue-light));
+    color: hsl(var(--primary-foreground));
+  }
+  .gov-sidebar-item:hover,
+  .gov-sidebar-item.active {
+    background-color: hsl(var(--gov-sidebar-hover));
+  }
+
+  .gov-card {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    @apply p-4;
+  }
+
+  .gov-stat-card {
+    @apply p-4 text-center;
+    background-color: hsl(var(--gov-khaki));
+    border: 1px solid hsl(var(--border));
+    border-top: 3px solid hsl(var(--gov-blue));
+  }
+
+  .gov-table {
+    @apply w-full text-sm border-collapse;
+  }
+  .gov-table th {
+    background-color: hsl(var(--gov-table-header));
+    color: hsl(var(--primary-foreground));
+    @apply px-3 py-2 text-left font-semibold text-xs uppercase tracking-wide;
+    border: 1px solid hsl(var(--border));
+  }
+  .gov-table td {
+    @apply px-3 py-2;
+    border: 1px solid hsl(var(--border));
+  }
+  .gov-table tr:nth-child(even) td {
+    background-color: hsl(var(--gov-table-stripe));
+  }
+
+  .gov-btn-primary {
+    background-color: hsl(var(--gov-blue));
+    color: hsl(var(--primary-foreground));
+    @apply px-4 py-2 text-sm font-medium;
+    border: 1px solid hsl(var(--gov-blue-light));
+  }
+  .gov-btn-primary:hover {
+    background-color: hsl(var(--gov-blue-light));
+  }
+
+  .gov-btn-danger {
+    background-color: hsl(var(--gov-red));
+    color: white;
+    @apply px-4 py-2 text-sm font-medium;
+  }
+
+  .gov-input {
+    @apply w-full px-3 py-2 text-sm;
+    border: 1px solid hsl(var(--border));
+    background-color: white;
+  }
+  .gov-input:focus {
+    outline: 2px solid hsl(var(--gov-blue));
+    outline-offset: -1px;
+  }
+
+  .gov-label {
+    @apply block text-sm font-medium mb-1;
+    color: hsl(var(--foreground));
+  }
+
+  .gov-section-title {
+    @apply text-base font-semibold mb-3 pb-2;
+    border-bottom: 2px solid hsl(var(--gov-blue));
+    color: hsl(var(--gov-blue));
+  }
+
+  .alert-stolen {
+    background-color: hsl(0, 90%, 95%);
+    border: 2px solid hsl(var(--gov-red));
+    @apply p-6;
+  }
+
+  .alert-safe {
+    background-color: hsl(142, 60%, 95%);
+    border: 2px solid hsl(var(--gov-green));
+    @apply p-6;
   }
 }
